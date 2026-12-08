@@ -19,6 +19,7 @@ export interface GarmentCatalogItem {
 
 export interface GarmentCatalog {
   title?: string;
+  titleUrl?: string;
   subtitle?: string;
   timing: GarmentTiming;
   items: GarmentCatalogItem[];

@@ -24,6 +24,9 @@ export function validateCatalog(data: unknown): GarmentCatalog {
   ) {
     throw new Error("Catalog must have 1-12 items.");
   }
+  if (catalog.titleUrl && !/^https:\/\//.test(catalog.titleUrl)) {
+    throw new Error("Catalog title link must use HTTPS.");
+  }
   const ids = new Set<string>();
   for (const item of catalog.items) {
     if (
